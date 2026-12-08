@@ -1,111 +1,170 @@
+/* ===== 基础 ===== */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
 html {
-    margin: 50px 40px 40px 40px;
+    margin: 0;
     background: #222222;
     font-family: Arial, sans-serif;
-    justify-content: center;
     color: #f1f1f1;
     font-size: 15px;
     line-height: 1.5;
+}
 
-    body {
-        max-width: 800px;
-        margin: 0 auto;
-        padding: 20px;
-        display: block;
-    }
+body {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 50px 40px 40px;
+    display: block;
+}
 
-    h1 {
-        font-size: 28px;
-    }
+h1 {
+    font-size: 28px;
+    line-height: 1.25;
+    margin-block: 0 0.8em;
+}
 
-    a {
-        color: #f1f1f1;
-        text-decoration: none;
-        text-emphasis-color: #007bff;
-        transition: all 0.3s ease;
-    }
-    
-    a:hover {
-        color: #007bff;
-        text-decoration-line: underline;
-    }
+/* ===== 链接 ===== */
+a {
+    color: #f1f1f1;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
 
-    button {
-        width: 75px;
-        height: 30px;
-        border: none;
-        background: radial-gradient(45em, #007bff);
-        box-shadow: 4px 4px 10px #323232;
-        border-radius: 8px;
-        color: white;
-        transition: all 0.3s ease;
-    }
+a:hover,
+a:focus-visible {
+    color: #4da3ff;
+    text-decoration: underline;
+}
 
-    button:hover {
-        opacity: 0.75;
-        cursor: pointer;
-    }
+/* ===== 按钮 ===== */
+button {
+    min-width: 75px;
+    height: 30px;
+    padding: 0 12px;
+    border: none;
+    border-radius: 8px;
+    background: linear-gradient(180deg, #1a90ff, #007bff);
+    box-shadow: 4px 4px 10px rgba(0, 0, 0, 0.45);
+    color: #ffffff;
+    font: inherit;
+    cursor: pointer;
+    transition: opacity 0.2s ease, transform 0.12s ease, box-shadow 0.2s ease;
+}
 
-    button:active {
-        scale: 90%;
-    }
+button:hover {
+    opacity: 0.85;
+    box-shadow: 3px 3px 8px rgba(0, 0, 0, 0.5);
+}
 
-    input {
-        background-color: #999999;
-        color: #444444;
-        padding: 5px;
-        border: none;
-        border-radius: 8px;
-        box-shadow: 4px 4px 10px #656565;
-        transition: all 0.3s ease;
-    }
+button:active {
+    transform: scale(0.94);
+}
 
-    input:focus {
-        scale: 125%;
-    }
+button:focus-visible {
+    outline: 2px solid #4da3ff;
+    outline-offset: 2px;
+}
 
-    .post {
-        user-select: none;
-        cursor: pointer;
-        max-width: 250px;
-        height: auto;
-        margin-block: 10px;
-        background: #007bff;
-        border-radius: 8px;
-        padding: 5px;
-        transition: all 0.3s ease;
-    }
+/* ===== 输入框 ===== */
+input {
+    padding: 6px 10px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    background-color: #999999;
+    color: #1e1e1e;
+    font: inherit;
+    box-shadow: 4px 4px 10px rgba(0, 0, 0, 0.35);
+    transition: box-shadow 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
 
-    .post:active {
-        scale: 90%;
-    }
+input::placeholder {
+    color: #4a4a4a;
+}
 
-    .menu-button {
-        position: fixed;
-        left: 10px;
-        top: 10px;
-    }
+input:focus {
+    outline: none;
+    border-color: #007bff;
+    box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.35);
+    transform: scale(1.03);
+}
 
-    .menu-content {
-        a {
-            color: white;
-            padding: 12px 15px;
-        }
+/* ===== 卡片 ===== */
+.post {
+    max-width: 250px;
+    height: auto;
+    margin-block: 10px;
+    padding: 8px 10px;
+    background: #007bff;
+    border-radius: 8px;
+    color: #ffffff;
+    cursor: pointer;
+    user-select: none;
+    transition: background 0.2s ease, transform 0.12s ease;
+}
 
-        position: fixed;
-        left: 10px;
-        top: 45px;
-        border-radius: 8px;
-        
-        padding: 6px;
-        display: none;
-        width: 150px;
-        background: #444444;
-        color: #ffffff;
-        white-space: pre-wrap;
-    }
+.post:hover {
+    background: #1a8cff;
+}
 
-    #end {
-        right: 100%;
+.post:active {
+    transform: scale(0.96);
+}
+
+/* ===== 菜单 ===== */
+.menu-button {
+    position: fixed;
+    left: 10px;
+    top: 10px;
+    z-index: 100;
+}
+
+.menu-content {
+    position: fixed;
+    left: 10px;
+    top: 45px;
+    z-index: 99;
+    width: 150px;
+    padding: 6px;
+    border-radius: 8px;
+    background: #444444;
+    color: #ffffff;
+    white-space: pre-wrap;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+    display: none;
+}
+
+.menu-content.is-open {
+    display: block;
+}
+
+.menu-content a {
+    display: block;
+    padding: 10px 12px;
+    border-radius: 6px;
+    color: #ffffff;
+}
+
+.menu-content a:hover,
+.menu-content a:focus-visible {
+    background: #007bff;
+    color: #ffffff;
+    text-decoration: none;
+}
+
+#end {
+    right: 100%;
+}
+
+/* ===== 减少动画偏好 ===== */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        transition: none !important;
+        animation: none !important;
     }
 }
